@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030925-DE4D-DekkingKeaneTwoBlockThueMorseZeroOneZeroFrequencyVersionOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $C_N$ count the occurrences of $010$ wholly contained in the length-$N$ prefix of $x$. Each starting position is counted separately, including when occurrences overlap. Prove the conjecture that the frequency exists and equals $\\frac{5}{24}$, that is,\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac{5}{24},\n\\qquad\nC_N=\\bigl|\\{i\\in\\mathbb{Z}_{\\ge 0}: i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\\}\\bigr|.\n$$",
+          "title": "Dekking–Keane conjecture on the frequency of the factor 010 in the two-block Thue–Morse fixed point",
+          "value": "The conjecture predicts an exact density for an overlapping three-letter pattern and distinguishes that density from the corresponding one in the classical Thue–Morse word."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $C_N$ 为 $010$ 完整出现在 $x$ 的长度为 $N$ 的前缀中的次数。每个起始位置分别计数，允许出现彼此重叠。证明作者的猜想，即该频率存在且等于 $\\frac{5}{24}$。\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac{5}{24},\n\\qquad\nC_N=\\bigl|\\{i\\in\\mathbb{Z}_{\\ge 0}: i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\\}\\bigr|.\n$$",
+          "title": "Dekking 与 Keane 关于双块 Thue–Morse 不动点中因子 010 频率的猜想",
+          "value": "该猜想给出了一个三字母因子按重叠计数的精确频率预测，并据此区分双块替换不动点与经典 Thue–Morse 词中的相应频率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Dekking",
+          "Mike Keane"
+        ],
+        "locator": "Section 4, page 6, the third specific factor frequency in the paragraph immediately before Conjecture 4. The substitution and its fixed point are defined on page 5.",
+        "path": "README.md",
+        "prior_credit": "Michel Dekking and Mike Keane jointly proposed this specific factor frequency in the first arXiv version of their paper.",
+        "revision": "d005d21dffb386e11fc81c329deeb766f33d701c",
+        "sha256": "c0d2e64b260f019f8bba58bf62afa47d90220da3f9139621b8f2462b35f4e495"
+      },
+      "state": "preparing",
+      "target_digest": "cf60caa01427e8ae076319ff673af3948894d8c9355ad8665d0888b2d83dad84"
+    }
+  }
 }
