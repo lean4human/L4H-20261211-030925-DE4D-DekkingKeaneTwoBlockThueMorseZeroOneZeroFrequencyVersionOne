@@ -1,3 +1,34 @@
+# Dekking–Keane conjecture on the frequency of the factor 010 in the two-block Thue–Morse fixed point
+
+## Original statement
+
+For each positive integer $N$, let $C_N$ count the occurrences of $010$ wholly contained in the length-$N$ prefix of $x$. Each starting position is counted separately, including when occurrences overlap. Prove the conjecture that the frequency exists and equals $\frac{5}{24}$, that is,
+$$
+\lim_{N\to\infty}\frac{C_N}{N}=\frac{5}{24},
+\qquad
+C_N=\bigl|\{i\in\mathbb{Z}_{\ge 0}: i+2<N,\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\}\bigr|.
+$$
+
+## Source or original work
+
+Michel Dekking and Mike Keane, Two-block substitutions and morphic words, first arXiv version, February 28, 2022. Section 4 gives the substitution on page 5 and the third specific factor frequency in the paragraph immediately before Conjecture 4 on page 6.
+
+## Definitions and assumptions
+
+Let $x=x^{(00)}=x_0x_1x_2\cdots$ be the binary fixed point beginning with $00$ of the following two-block substitution from the first arXiv version.
+
+$$
+00\mapsto001,\quad 01\mapsto010,\quad 10\mapsto101,\quad 11\mapsto110.
+$$
+
+Starting at index zero, apply the substitution to the consecutive disjoint pairs and concatenate the images. Equivalently, $x_0=x_1=0$ and for every nonnegative integer $n$ the word satisfies
+
+$$
+x_{3n}=x_{2n},\qquad x_{3n+1}=x_{2n+1},\qquad x_{3n+2}=1-x_{2n+1}.
+$$
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
