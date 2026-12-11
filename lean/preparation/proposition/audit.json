@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first two coordinates are preserved at every depth. The third coordinate complements the second letter of the seed and equals one.",
+      "clause": "fixed-point",
+      "conclusion": "Beyond the seed each branch reads a strictly lower index. By induction, every approximant of depth at least i agrees at index i with the unique word fixed by the recurrence and the seed.",
+      "definitions": "Natural recursion constructs successive infinite Boolean words. The diagonal uses the letter at position i after i applications, with false and true representing zero and one.",
+      "dependencies": "The seeded word is identified using natural recursion, the first-version substitution table and Boolean complementation.",
+      "hypotheses": "The initial word is all false. At positions zero and one the substitution copies those same positions, so they stay false at every depth.",
+      "nonvacuity": "The recursion defines every finite index. Its first six letters agree with the prefix displayed on page five.",
+      "quantifiers": "The target fixes a single infinite binary word, with one Boolean value at every zero-based natural index.",
+      "scope_and_credit": "Michel Dekking and Mike Keane define this particular seeded word in Section 4 on page five of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For pair index zero the first two outputs copy the seed, and the third output complements its second letter to give zero zero one.",
+      "clause": "aligned-pairs",
+      "conclusion": "The three branches give the four length-three images in the first-version table and reproduce the three recurrences in the frozen assumptions.",
+      "definitions": "Each output triple consists of the first input letter, the second input letter and the complement of the second input letter, with input pairs indexed from zero.",
+      "dependencies": "Natural quotient and remainder by three select the branch and the corresponding index in the input word.",
+      "hypotheses": "The input pairs are consecutive and disjoint, rooted at index zero. The binary alphabet makes Boolean negation equivalent to one minus the original letter.",
+      "nonvacuity": "The infinite word supplies both letters for every input pair, and every output index has a quotient and a unique residue in the stated range.",
+      "quantifiers": "Each nonnegative pair index gives three output positions. Their residues modulo three are zero, one, and two.",
+      "scope_and_credit": "Dekking and Keane state both the table and the coordinate recurrences in the first arXiv version, Section 4, page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prefixes shorter than three give an empty range. At length three only start zero is eligible. For larger lengths the last eligible start is the length minus three.",
+      "clause": "overlapping-count",
+      "conclusion": "Every complete occurrence contributes once. Distinct starts can each contribute even when they share a letter.",
+      "definitions": "The filtered range tests false, true, and false at the three consecutive positions and takes the cardinality of the eligible starts.",
+      "dependencies": "Natural truncated subtraction gives the empty short ranges. Finset filtering and cardinality implement the count.",
+      "hypotheses": "The tested letters come from the seeded word. The fixed-point substitution groups its input letters in pairs, while occurrence counting allows starts at every index.",
+      "nonvacuity": "The prefix displayed on page five contains zero one zero, so the count is positive once the prefix reaches the last letter of that occurrence.",
+      "quantifiers": "For each positive prefix length, the range enumerates the nonnegative start indices for which the third position is strictly below the length.",
+      "scope_and_credit": "This is the ordinary occurrence count underlying the named factor frequency on page six. Counting starts whose occurrences cross the right boundary can add at most two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at length zero is defined by total division in Lean and has no effect on the at-top limit, which depends on the tail.",
+      "clause": "exact-limit",
+      "conclusion": "The positive proposition asserts convergence to five twenty-fourths, including both existence of the limit and its exact value.",
+      "definitions": "Both the cardinality and the full prefix length are cast to real numbers. The neighborhood is that of the real number five divided by twenty-four.",
+      "dependencies": "This clause uses Mathlib real division and filter convergence, together with the preceding fixed word and count.",
+      "hypotheses": "The cardinality uses only complete occurrences of the specified three-letter factor in the unique fixed word seeded by two zeros.",
+      "nonvacuity": "Positive prefix lengths are unbounded and each has positive denominator, so the convergence concerns genuine empirical frequencies.",
+      "quantifiers": "The at-top filter ranges over all sufficiently large natural lengths, which gives the limit along all positive integers.",
+      "scope_and_credit": "The authors give this exact value in the paragraph before Conjecture 4. The separately numbered conjecture concerns the frequency of the single letter one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49400f41dc77e586dea9f11f635bdeeffdb2fbddce9fcbfcded799e82cf82823",
+  "repository": "lean4human/L4H-20261211-030925-DE4D-DekkingKeaneTwoBlockThueMorseZeroOneZeroFrequencyVersionOne",
+  "reviewer_operation": "site-review-9AZsEl3cJ3_UGa0pUUXq7ihQSGvtHZ8fGv3KhZhksAY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition accounts for the entire third numerical factor-frequency conjecture in the paragraph before Conjecture 4. The first-version substitution determines the word from a seed of two zeros. Every valid start counts, including overlaps. Counting starts whose occurrences cross the right end changes the count by at most two, so the two endpoint conventions yield the same limit. The real at-top limit asserts both existence and the value five twenty-fourths along all positive lengths.",
+  "source_digest": "c0d2e64b260f019f8bba58bf62afa47d90220da3f9139621b8f2462b35f4e495",
+  "target_id": "proposition"
+}
