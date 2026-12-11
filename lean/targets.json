@@ -24,6 +24,30 @@
           "value": "该猜想给出了一个三字母因子按重叠计数的精确频率预测，并据此区分双块替换不动点与经典 Thue–Morse 词中的相应频率。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two positions stay at the seed. Prefixes shorter than three have empty counts, and the value at length zero does not affect the limit.",
+        "correspondence": {
+          "conclusion": "The real count divided by the full prefix length tends to five twenty-fourths along all positive integer lengths.",
+          "correspondence": "The diagonal stabilizes at the seeded word by decrease of predecessor indices. The filtered range counts all eligible starts and the real at-top limit measures their frequency.",
+          "definitions": "Section 4, page five, specifies the first-version ordered pair substitution, the initial pair of zeros and the three coordinate recurrences.",
+          "hypotheses": "Start the disjoint input pairs at zero and fix the first two letters to zero. Count every complete occurrence in each positive-length prefix.",
+          "reviewer": "site-review-9AZsEl3cJ3_UGa0pUUXq7ihQSGvtHZ8fGv3KhZhksAY",
+          "scope": "The target covers the separately stated numerical conjecture for zero one zero, including the existence and exact value of its limiting frequency.",
+          "source_statement": "The third specified factor frequency on page six of the first arXiv version assigns the value five twenty-fourths to zero one zero."
+        },
+        "dependencies": "The proposition uses Mathlib and Lean primitives for Boolean recursion, finite-set cardinalities, and real convergence.",
+        "domains": "The fixed word is Boolean and naturally indexed. Starts and prefix lengths are natural numbers, and the ratios and limits are real.",
+        "evidence": {
+          "audit_sha256": "839e2a24ff8834203d05c07baacefc90c1c44dcd110fed3a2918313dda055120",
+          "owner_pull_request": 1,
+          "proposal_sha256": "49400f41dc77e586dea9f11f635bdeeffdb2fbddce9fcbfcded799e82cf82823"
+        },
+        "nonvacuity": "The fixed word exists by coordinatewise stabilization. Positive lengths are unbounded, and the printed prefix contains the specified factor.",
+        "preparer": "site-publication-d005d21dffb386e11fc81c329deeb766f33d701c",
+        "reviewer": "site-review-9AZsEl3cJ3_UGa0pUUXq7ihQSGvtHZ8fGv3KhZhksAY",
+        "source_sha256": "c0d2e64b260f019f8bba58bf62afa47d90220da3f9139621b8f2462b35f4e495",
+        "target_digest": "cf60caa01427e8ae076319ff673af3948894d8c9355ad8665d0888b2d83dad84"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "d005d21dffb386e11fc81c329deeb766f33d701c",
         "sha256": "c0d2e64b260f019f8bba58bf62afa47d90220da3f9139621b8f2462b35f4e495"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf60caa01427e8ae076319ff673af3948894d8c9355ad8665d0888b2d83dad84"
     }
   }
