@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positions zero and one are pinned by the starting approximant. At position two the rule complements position one and produces the first one.",
+      "clause": "fixed-point",
+      "conclusion": "At each position from two onwards, the update refers to a strictly smaller index. Induction therefore gives stabilization by the iteration with the same index and identifies the diagonal with the unique word satisfying the seed and recurrence.",
+      "definitions": "The starting approximant is the all-zero binary word. Each successor approximant applies the page-five substitution to every aligned pair. The target takes the diagonal across these approximants.",
+      "dependencies": "The frozen definition uses natural recursion and Boolean operations from Mathlib to construct the fixed point.",
+      "hypotheses": "The required seed is two zeros. The update of position zero reads position zero, and the update of position one reads position one, so both keep their initial values.",
+      "nonvacuity": "The recursion constructs a total word, so the specified fixed point exists and the seed is compatible with all the later equations.",
+      "quantifiers": "One word is fixed for all prefix lengths. Its letters are indexed by every natural position beginning at zero.",
+      "scope_and_credit": "Michel Dekking and Mike Keane give this fixed point in section four on page five of the first arXiv version. The construction implements their two-zero seed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair with index zero starts at the initial two zeros and produces zero zero one. The next pair starts at input position two, and its output starts at position three.",
+      "clause": "aligned-pairs",
+      "conclusion": "Taking the four possible input pairs in order gives the output words zero zero one, zero one zero, one zero one and one one zero, as printed on page five.",
+      "definitions": "The first branch copies the first input bit, the second copies the second input bit, and the third complements the second input bit.",
+      "dependencies": "The three branches depend on natural division, natural remainder and Boolean complement. They use the previous approximant throughout each update.",
+      "hypotheses": "The consecutive input pair at index n starts at twice n. Its image begins at three times n, with no overlap between successive images.",
+      "nonvacuity": "Every natural output index has exactly one such quotient and remainder, so each position is assigned exactly one replacement rule.",
+      "quantifiers": "The rule is applied to every nonnegative pair index. The quotient and remainder modulo three divide the output positions into three disjoint branches.",
+      "scope_and_credit": "The map and recurrences are the authors' first-version definitions in section four. This clause fixes the alignment of the substitution inside the target word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths one and two admit no complete window. Length three admits only start zero and that first window is zero zero one. Natural subtraction also gives the empty range at length zero.",
+      "clause": "overlapping-count",
+      "conclusion": "The filtered cardinality equals the stated count of complete appearances. It is converted to a real number before division by the real full prefix length.",
+      "definitions": "The named occurrence predicate demands false, true and false in the three consecutive positions. The filter retains exactly its satisfying starts, and cardinality counts them.",
+      "dependencies": "Unfolding the named predicate gives three decidable Boolean equalities and their conjunction. The explicit decidable instance supplies the argument needed by the finite-set filter.",
+      "hypotheses": "The range ending just before the prefix length minus two is exactly the set of starts whose index plus two is below the prefix length. Every retained start is counted even when its window overlaps another.",
+      "nonvacuity": "For arbitrary lengths the range considers every admissible start. Occurrences may overlap because the predicate is applied independently at each start.",
+      "quantifiers": "For each positive prefix length, consider every natural start whose third position lies strictly inside that prefix.",
+      "scope_and_credit": "The counting convention specifies the authors' factor frequency for zero one zero. Counting starts in the prefix with up to two letters beyond its end changes the count by at most two, which has zero normalized limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single term at length zero may be removed without affecting convergence. Normalizing by the prefix length gives the stated density convention.",
+      "clause": "exact-limit",
+      "conclusion": "The positive convergence proposition asserts existence of the limiting density and its equality to five twenty-fourths.",
+      "definitions": "The real sequence is the cardinality of complete occurrences divided by the prefix length. The destination filter is the neighborhood of the real number five twenty-fourths.",
+      "dependencies": "The target uses the Mathlib real neighborhood filter. The fixed Trureturing single-letter density result supplies no convergence assertion for this three-letter count.",
+      "hypotheses": "The seed, replacement map and complete-occurrence condition determine the entire sequence of ratios. The conjecture places no extra requirement on a subsequence of prefix lengths.",
+      "nonvacuity": "The index filter has arbitrarily large natural lengths. The assertion constrains the sequence of ratios along the full tail of those lengths.",
+      "quantifiers": "The natural at-top filter ranges over all sufficiently large prefix lengths, and restricting to positive lengths leaves the limiting claim equivalent.",
+      "scope_and_credit": "The number is the third specific factor-frequency prediction in the paragraph immediately preceding Conjecture Four on page six, jointly proposed by Michel Dekking and Mike Keane.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94338e3cc35fc7ef79f726a668db09614bb896590f076d1e0e9b6bcc5fd782a9",
+  "repository": "lean4human/L4H-20261211-030925-DE4D-DekkingKeaneTwoBlockThueMorseZeroOneZeroFrequencyVersionOne",
+  "reviewer_operation": "site-review-dqicdICA_WCcu4-v6z-s6wk8FF_LgXd_zH-S9xwovqs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen excerpts cover every obligation of the third numerical prediction on page six of the first arXiv version. The page-five word and all aligned pair rules are present, the whole-prefix count tests each admissible starting position including overlaps, and the natural at-top limit of the real ratios is exactly the predicted number. This registers one of the specific predictions stated by Dekking and Keane and leaves the general existence question, the other patterns and the numbered one-letter conjecture to their own records.",
+  "source_digest": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21",
+  "target_id": "proposition"
+}

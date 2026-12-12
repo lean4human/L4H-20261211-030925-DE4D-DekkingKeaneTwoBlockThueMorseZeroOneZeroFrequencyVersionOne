@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x=x^{(00)}=x_0x_1x_2\\cdots$ be the binary fixed point beginning with $00$ of the following two-block substitution from the first arXiv version.",
+      "id": "fixed-point",
+      "lean_fragment": "  let approximants : ℕ → ℕ → Bool :=\n    Nat.rec (motive := fun _ => ℕ → Bool)\n      (fun _ => false)\n      (fun _ word i =>\n        let q := i / 3\n        if i % 3 = 0 then word (2 * q)\n        else if i % 3 = 1 then word (2 * q + 1)\n        else !(word (2 * q + 1)))\n  let x : ℕ → Bool := fun i => approximants i i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n00\\mapsto001,\\quad 01\\mapsto010,\\quad 10\\mapsto101,\\quad 11\\mapsto110.\n$$\n\nStarting at index zero, apply the substitution to the consecutive disjoint pairs and concatenate the images. Equivalently, $x_0=x_1=0$ and for every nonnegative integer $n$ the word satisfies\n\n$$\nx_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.\n$$",
+      "id": "aligned-pairs",
+      "lean_fragment": "      (fun _ word i =>\n        let q := i / 3\n        if i % 3 = 0 then word (2 * q)\n        else if i % 3 = 1 then word (2 * q + 1)\n        else !(word (2 * q + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, let $C_N$ count the occurrences of $010$ wholly contained in the length-$N$ prefix of $x$. Each starting position is counted separately, including when occurrences overlap. Prove the conjecture that the frequency exists and equals $\\frac{5}{24}$, that is,\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac{5}{24},\n\\qquad\nC_N=\\bigl|\\{i\\in\\mathbb{Z}_{\\ge 0}: i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\\}\\bigr|.\n$$",
+      "id": "overlapping-count",
+      "lean_fragment": "  let occurs010 : ℕ → Prop := fun i =>\n    x i = false ∧ x (i + 1) = true ∧ x (i + 2) = false\n  letI : DecidablePred occurs010 := fun i => by\n    dsimp only [occurs010]\n    infer_instance\n  Filter.Tendsto\n    (fun N : ℕ =>\n      (((Finset.range (N - 2)).filter occurs010).card : ℝ) / (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjecture that the frequency exists and equals $\\frac{5}{24}$, that is,\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac{5}{24},\n\\qquad\nC_N=\\bigl|\\{i\\in\\mathbb{Z}_{\\ge 0}: i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\\}\\bigr|.\n$$",
+      "id": "exact-limit",
+      "lean_fragment": "  Filter.Tendsto\n    (fun N : ℕ =>\n      (((Finset.range (N - 2)).filter occurs010).card : ℝ) / (N : ℝ))\n    Filter.atTop (nhds ((5 : ℝ) / 24))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad6fd03ab300ce61afda0a7354eadeb758be3afa",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the predicted limiting frequency in the fixed point beginning with two zeros. It divides the number of complete occurrences in each prefix by the full prefix length and counts overlapping occurrences at their separate starting positions.",
+      "credit": "Michel Dekking and Mike Keane jointly proposed this value on page six in section four of the first arXiv version of Two-block substitutions and morphic words, dated February 28, 2022.",
+      "motivation": "Dekking and Keane ask whether every finite factor has a limiting frequency in the two-block Thue–Morse fixed point. For the factor zero one zero, they predict five twenty-fourths and give one sixth as the corresponding frequency in the classical Thue–Morse word.",
+      "statement": "For each positive integer $N$, let $C_N$ count the occurrences of $010$ wholly contained in the length-$N$ prefix of $x$. Each starting position is counted separately, including when occurrences overlap. Prove the conjecture that the frequency exists and equals $\\frac{5}{24}$, that is,\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac{5}{24},\n\\qquad\nC_N=\\bigl|\\{i\\in\\mathbb{Z}_{\\ge 0}: i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\\}\\bigr|.\n$$",
+      "title": "Dekking–Keane conjecture on the frequency of the factor 010 in the two-block Thue–Morse fixed point"
+    },
+    "zh": {
+      "contribution": "本题要求证明以两个零开头的不动点中指定因子的极限频率等于作者所猜的数值。每个前缀只统计完整出现，彼此重叠的出现按各自的起点计数，再除以完整前缀的长度。",
+      "credit": "Michel Dekking 与 Mike Keane 在二零二二年二月二十八日发布的《Two-block substitutions and morphic words》arXiv 第一版第四节第六页共同提出这一具体数值猜想。",
+      "motivation": "Dekking 与 Keane 追问双块 Thue–Morse 不动点的每个有限因子是否都有极限频率。他们猜测因子零一零的频率为二十四分之五，并给出经典 Thue–Morse 词中该因子的频率为六分之一。",
+      "statement": "对每个正整数 $N$，令 $C_N$ 为 $010$ 完整出现在 $x$ 的长度为 $N$ 的前缀中的次数。每个起始位置分别计数，允许出现彼此重叠。证明作者的猜想，即该频率存在且等于 $\\frac{5}{24}$。\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac{5}{24},\n\\qquad\nC_N=\\bigl|\\{i\\in\\mathbb{Z}_{\\ge 0}: i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\\}\\bigr|.\n$$",
+      "title": "Dekking 与 Keane 关于双块 Thue–Morse 不动点中因子 010 频率的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030925-DE4D-DekkingKeaneTwoBlockThueMorseZeroOneZeroFrequencyVersionOne",
+  "review_scope": {
+    "boundary_cases": "Natural subtraction gives an empty start range for prefixes shorter than three. The value of the real quotient at prefix length zero is outside the positive-length statement and immaterial to the at-top limit.",
+    "correspondence": {
+      "conclusion": "The target asserts convergence of the real prefix count divided by the full prefix length to five twenty-fourths.",
+      "correspondence": "The diagonal of the all-zero approximants gives the specified fixed point. The finite range selects precisely the complete windows, the Boolean test selects the pattern, and the natural at-top filter gives the prefix limit.",
+      "definitions": "The substitution copies the two input letters and appends the complement of the second. It acts on disjoint consecutive pairs beginning at index zero. The normalized count uses all complete windows of three letters in a prefix.",
+      "hypotheses": "The immutable object is the binary word starting with two zeros under the four substitution rules on page five. The count is prescribed for every positive integer prefix length.",
+      "reviewer": "site-review-dqicdICA_WCcu4-v6z-s6wk8FF_LgXd_zH-S9xwovqs",
+      "scope": "The frozen proposition records the authors' exact numerical prediction for zero one zero from the first arXiv version. The general existence question, the other two suggested values and the one-letter Conjecture Four have separate scopes.",
+      "source_statement": "The third numerical prediction immediately before Conjecture Four in section four of the first arXiv version asserts that the limiting frequency of zero one zero in the fixed point beginning with two zeros is five twenty-fourths."
+    },
+    "dependencies": "Mathlib supplies natural recursion, finite-set counting, Boolean equality decidability and real filter convergence. The target is independent of any earlier theorem on the frequency of a single letter.",
+    "domains": "Letters are binary, positions and prefix lengths are natural numbers, and the ratio and limit are real numbers.",
+    "nonvacuity": "The initial two zeros are realized by the approximants, and the recursion fixes each subsequent letter from an earlier position. Arbitrarily long prefixes exist and give a genuine density problem.",
+    "preparer": "site-publication-ad6fd03ab300ce61afda0a7354eadeb758be3afa",
+    "reviewer": "site-review-dqicdICA_WCcu4-v6z-s6wk8FF_LgXd_zH-S9xwovqs",
+    "source_sha256": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21",
+    "target_digest": "ea5969c7c260b7358fe67ddfc98ec58a7f59230db066daa803241600682fe7cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Dekking",
+      "Mike Keane"
+    ],
+    "locator": "Section 4, page 6, the third specific factor frequency in the paragraph immediately before Conjecture 4. The substitution and its fixed point are defined on page 5.",
+    "path": "README.md",
+    "prior_credit": "Michel Dekking and Mike Keane jointly proposed this specific factor frequency in the first arXiv version of their paper.",
+    "revision": "ad6fd03ab300ce61afda0a7354eadeb758be3afa",
+    "sha256": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21"
+  },
+  "source_digest": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21",
+  "sources": {
+    "README.md": {
+      "sha256": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let approximants : ℕ → ℕ → Bool :=\n    Nat.rec (motive := fun _ => ℕ → Bool)\n      (fun _ => false)\n      (fun _ word i =>\n        let q := i / 3\n        if i % 3 = 0 then word (2 * q)\n        else if i % 3 = 1 then word (2 * q + 1)\n        else !(word (2 * q + 1)))\n  let x : ℕ → Bool := fun i => approximants i i\n  let occurs010 : ℕ → Prop := fun i =>\n    x i = false ∧ x (i + 1) = true ∧ x (i + 2) = false\n  letI : DecidablePred occurs010 := fun i => by\n    dsimp only [occurs010]\n    infer_instance\n  Filter.Tendsto\n    (fun N : ℕ =>\n      (((Finset.range (N - 2)).filter occurs010).card : ℝ) / (N : ℝ))\n    Filter.atTop (nhds ((5 : ℝ) / 24))\n",
+    "state": "preparing",
+    "target_digest": "ea5969c7c260b7358fe67ddfc98ec58a7f59230db066daa803241600682fe7cc"
+  },
+  "target_id": "proposition"
+}
