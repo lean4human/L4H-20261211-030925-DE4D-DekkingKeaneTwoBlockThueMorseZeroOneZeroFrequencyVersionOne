@@ -24,6 +24,30 @@
           "value": "该猜想给出了一个三字母因子按重叠计数的精确频率预测，并据此区分双块替换不动点与经典 Thue–Morse 词中的相应频率。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural subtraction gives an empty start range for prefixes shorter than three. The value of the real quotient at prefix length zero is outside the positive-length statement and immaterial to the at-top limit.",
+        "correspondence": {
+          "conclusion": "The target asserts convergence of the real prefix count divided by the full prefix length to five twenty-fourths.",
+          "correspondence": "The diagonal of the all-zero approximants gives the specified fixed point. The finite range selects precisely the complete windows, the Boolean test selects the pattern, and the natural at-top filter gives the prefix limit.",
+          "definitions": "The substitution copies the two input letters and appends the complement of the second. It acts on disjoint consecutive pairs beginning at index zero. The normalized count uses all complete windows of three letters in a prefix.",
+          "hypotheses": "The immutable object is the binary word starting with two zeros under the four substitution rules on page five. The count is prescribed for every positive integer prefix length.",
+          "reviewer": "site-review-dqicdICA_WCcu4-v6z-s6wk8FF_LgXd_zH-S9xwovqs",
+          "scope": "The frozen proposition records the authors' exact numerical prediction for zero one zero from the first arXiv version. The general existence question, the other two suggested values and the one-letter Conjecture Four have separate scopes.",
+          "source_statement": "The third numerical prediction immediately before Conjecture Four in section four of the first arXiv version asserts that the limiting frequency of zero one zero in the fixed point beginning with two zeros is five twenty-fourths."
+        },
+        "dependencies": "Mathlib supplies natural recursion, finite-set counting, Boolean equality decidability and real filter convergence. The target is independent of any earlier theorem on the frequency of a single letter.",
+        "domains": "Letters are binary, positions and prefix lengths are natural numbers, and the ratio and limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "202e80beb27f3d6e218ff57b28538d861fe6a1a358ad24c5c59154fdefdc2bb9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "94338e3cc35fc7ef79f726a668db09614bb896590f076d1e0e9b6bcc5fd782a9"
+        },
+        "nonvacuity": "The initial two zeros are realized by the approximants, and the recursion fixes each subsequent letter from an earlier position. Arbitrarily long prefixes exist and give a genuine density problem.",
+        "preparer": "site-publication-ad6fd03ab300ce61afda0a7354eadeb758be3afa",
+        "reviewer": "site-review-dqicdICA_WCcu4-v6z-s6wk8FF_LgXd_zH-S9xwovqs",
+        "source_sha256": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21",
+        "target_digest": "ea5969c7c260b7358fe67ddfc98ec58a7f59230db066daa803241600682fe7cc"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "ad6fd03ab300ce61afda0a7354eadeb758be3afa",
         "sha256": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea5969c7c260b7358fe67ddfc98ec58a7f59230db066daa803241600682fe7cc"
     }
   }
