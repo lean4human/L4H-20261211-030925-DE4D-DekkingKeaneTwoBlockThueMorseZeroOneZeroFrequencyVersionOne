@@ -27,6 +27,25 @@ $$
 x_{3n}=x_{2n},\qquad x_{3n+1}=x_{2n+1},\qquad x_{3n+2}=1-x_{2n+1}.
 $$
 
+## Source attribution
+
+Authors: Michel Dekking, Mike Keane
+
+Location: Section 4, page 6, the third specific factor frequency in the paragraph immediately before Conjecture 4. The substitution and its fixed point are defined on page 5.
+
+Michel Dekking and Mike Keane jointly proposed this specific factor frequency in the first arXiv version of their paper.
+
+Previous manuscript commit: `d005d21dffb386e11fc81c329deeb766f33d701c`
+
+## 中文题面
+
+对每个正整数 $N$，令 $C_N$ 为 $010$ 完整出现在 $x$ 的长度为 $N$ 的前缀中的次数。每个起始位置分别计数，允许出现彼此重叠。证明作者的猜想，即该频率存在且等于 $\frac{5}{24}$。
+$$
+\lim_{N\to\infty}\frac{C_N}{N}=\frac{5}{24},
+\qquad
+C_N=\bigl|\{i\in\mathbb{Z}_{\ge 0}: i+2<N,\ (x_i,x_{i+1},x_{i+2})=(0,1,0)\}\bigr|.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
