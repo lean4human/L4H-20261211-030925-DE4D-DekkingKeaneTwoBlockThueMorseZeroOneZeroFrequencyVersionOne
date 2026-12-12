@@ -32,11 +32,11 @@
         "locator": "Section 4, page 6, the third specific factor frequency in the paragraph immediately before Conjecture 4. The substitution and its fixed point are defined on page 5.",
         "path": "README.md",
         "prior_credit": "Michel Dekking and Mike Keane jointly proposed this specific factor frequency in the first arXiv version of their paper.",
-        "revision": "d005d21dffb386e11fc81c329deeb766f33d701c",
-        "sha256": "c0d2e64b260f019f8bba58bf62afa47d90220da3f9139621b8f2462b35f4e495"
+        "revision": "ad6fd03ab300ce61afda0a7354eadeb758be3afa",
+        "sha256": "2eeccc27b74986402af2c539bcc06896914c068a0a87000ded8d58725d251e21"
       },
       "state": "preparing",
-      "target_digest": "cf60caa01427e8ae076319ff673af3948894d8c9355ad8665d0888b2d83dad84"
+      "target_digest": "ea5969c7c260b7358fe67ddfc98ec58a7f59230db066daa803241600682fe7cc"
     }
   }
 }
